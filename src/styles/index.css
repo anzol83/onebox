@@ -1,0 +1,121 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  /* Single restrained accent */
+  --color-accent-50: #eef4ff;
+  --color-accent-100: #dbe6fe;
+  --color-accent-200: #bfd2fe;
+  --color-accent-400: #6993f8;
+  --color-accent-500: #3f6ff0;
+  --color-accent-600: #2b56d9;
+  --color-accent-700: #2444b0;
+
+  /* Semantic surfaces (switch with theme) */
+  --color-bg: var(--ob-bg);
+  --color-surface: var(--ob-surface);
+  --color-subtle: var(--ob-subtle);
+  --color-line: var(--ob-line);
+  --color-line-strong: var(--ob-line-strong);
+  --color-fg: var(--ob-fg);
+  --color-muted: var(--ob-muted);
+  --color-faint: var(--ob-faint);
+}
+
+:root {
+  --ob-bg: #fafaf9;
+  --ob-surface: #ffffff;
+  --ob-subtle: #f4f4f3;
+  --ob-line: #e7e6e3;
+  --ob-line-strong: #d5d4d0;
+  --ob-fg: #17171a;
+  --ob-muted: #5d5d66;
+  --ob-faint: #6b6b75;
+  color-scheme: light;
+}
+
+.dark {
+  --ob-bg: #0f1012;
+  --ob-surface: #16171a;
+  --ob-subtle: #1d1e22;
+  --ob-line: #2a2b30;
+  --ob-line-strong: #3a3b41;
+  --ob-fg: #ededf0;
+  --ob-muted: #a3a3ad;
+  --ob-faint: #8f8f99;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent-500) 25%, transparent);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-faint
+    transition-colors outline-none focus:border-accent-500 focus:ring-4 focus:ring-accent-500/15
+    disabled:opacity-60;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-fg;
+}
+
+@utility textarea {
+  @apply input min-h-48 resize-y leading-relaxed;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium
+    text-muted transition-colors hover:border-line-strong hover:text-fg;
+  &[aria-pressed='true'],
+  &[aria-checked='true'] {
+    @apply border-accent-500 bg-accent-50 text-accent-700 dark:bg-accent-500/15 dark:text-accent-200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Checkerboard behind transparent image previews */
+.checker {
+  background-color: var(--ob-subtle);
+  background-image:
+    linear-gradient(45deg, var(--ob-line) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ob-line) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ob-line) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ob-line) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
