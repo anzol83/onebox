@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { SearchDialog } from '../navigation/SearchDialog';
@@ -26,6 +27,8 @@ export function Layout() {
       </main>
       <Footer />
       <SearchDialog />
+      {/* Cookieless page-view analytics; only sends data on Vercel production deployments. */}
+      <Analytics mode="production" />
     </div>
   );
 }

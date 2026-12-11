@@ -63,8 +63,13 @@ export default function Privacy() {
           </p>
         </Section>
 
-        <Section title="4. Cookies, analytics and advertising">
-          <p>{brand.name} does not use cookies, analytics trackers or advertising networks. Fonts and icons are served from this site.</p>
+                <Section title="4. Cookies, analytics and advertising">
+          <p>
+            {brand.name} does not use cookies or advertising networks. To understand how the site is used, we use Vercel Web Analytics,
+            which counts page views without cookies and without identifying individual visitors. It records the page visited, the
+            referring site, and approximate country, browser, operating system and device type. It never receives the files or text you
+            use in the tools. Fonts and icons are served from this site.
+          </p>
         </Section>
 
         <Section title="5. Server and hosting logs">

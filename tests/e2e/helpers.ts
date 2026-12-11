@@ -63,7 +63,7 @@ export async function imageInfo(page: Page, bytes: Buffer, x = 2, y = 2) {
  * Collects console errors, uncaught exceptions, CSP violations and failed requests.
  * `allowFailed` lists URL patterns that may legitimately fail (e.g. /api/ai on static preview).
  */
-export function trackErrors(page: Page, allowFailed: RegExp[] = [/\/api\/ai$/]) {
+export function trackErrors(page: Page, allowFailed: RegExp[] = [/\/api\/ai$/, /\/_vercel\/insights\//]) {
   const errors: string[] = [];
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
